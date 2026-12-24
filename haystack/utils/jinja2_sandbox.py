@@ -50,6 +50,11 @@ class HaystackSandboxedEnvironment(SandboxedEnvironment):
     access and calls written in template text.
     """
 
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        # Jinja's default `tojson` escapes non-ASCII text as \uXXXX, which the model then reads instead of the text
+        self.policies["json.dumps_kwargs"] = {**self.policies["json.dumps_kwargs"], "ensure_ascii": False}
+
     def is_safe_attribute(self, obj: Any, attr: str, value: Any) -> bool:
         """Reject attribute access on module objects; otherwise defer to the stock sandbox."""
         # Templates never legitimately reach into a module object's attributes.

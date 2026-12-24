@@ -123,6 +123,10 @@ class TestPromptBuilder:
         res = builder.run()
         assert res == {"prompt": "This is a template without input"}
 
+    def test_run_keeps_non_ascii_readable_with_tojson_filter(self):
+        builder = PromptBuilder(template="{{ data | tojson }}", required_variables=[])
+        assert builder.run(data={"שם": "דנה"}) == {"prompt": '{"שם": "דנה"}'}
+
     def test_run_with_missing_optional_input(self):
         builder = PromptBuilder(template="This is a {{ variable }}", required_variables=None)
         res = builder.run()

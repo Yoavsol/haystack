@@ -1,0 +1,6 @@
+---
+fixes:
+  - |
+    The ``tojson`` filter in ``PromptBuilder``, ``ChatPromptBuilder``, ``OutputAdapter`` and ``ConditionalRouter``
+    templates no longer escapes non-ASCII text as ``\uXXXX``. For example, ``{{ data | tojson }}`` now renders Hebrew
+    or Japanese text as written, so the model receives it readable.

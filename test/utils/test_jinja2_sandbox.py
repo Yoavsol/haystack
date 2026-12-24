@@ -42,3 +42,7 @@ class TestHaystackSandboxedEnvironment:
     def test_allows_object_data_access(self):
         env = HaystackSandboxedEnvironment()
         assert env.from_string("{{ doc['content'] }}").render(doc={"content": "hello"}) == "hello"
+
+    def test_tojson_keeps_non_ascii_readable(self):
+        env = HaystackSandboxedEnvironment()
+        assert env.from_string("{{ data | tojson }}").render(data={"שם": "דנה"}) == '{"שם": "דנה"}'
